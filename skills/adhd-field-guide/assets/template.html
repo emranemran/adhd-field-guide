@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!-- TOPIC — a field guide --></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f11;
+    --bg-soft: #141618;
+    --surface: #16181b;
+    --elevated: #1c1f23;
+    --ink: #ece8df;
+    --muted: #9b968b;
+    --faint: #6b675f;
+    --line: #2a2e32;
+    --accent: #e0b56a;
+    --c-1: #6eb5c8;
+    --c-2: #e0b56a;
+    --c-3: #d4785c;
+    --c-4: #7aaf7e;
+    --c-5: #b08cc4;
+    --c-6: #d4c07a;
+    --serif: "Source Serif 4", "Iowan Old Style", Palatino, Georgia, serif;
+    --display: "Fraunces", "Iowan Old Style", Palatino, serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.65;
+    font-optical-sizing: auto;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(224,181,106,.35); }
+  a:hover { border-bottom-color: var(--accent); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 28px 120px; }
+  .wide { max-width: 860px; margin: 0 auto; }
+
+  /* Cover */
+  .cover { padding: 88px 0 48px; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 28px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(42px, 7vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    margin: 0 0 22px;
+  }
+  h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
+  .subtitle { font-size: 22px; color: var(--muted); margin: 0 0 18px; max-width: 38em; }
+  .meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--faint);
+    letter-spacing: .04em;
+  }
+
+  /* TL;DR */
+  .tldr {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    padding: 28px 32px;
+    margin: 48px 0 64px;
+  }
+  .tldr .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+  .tldr p { margin: 0; font-size: 21px; line-height: 1.5; }
+
+  /* TOC */
+  nav.toc { margin: 0 0 72px; padding: 0; }
+  nav.toc ol { list-style: none; padding: 0; margin: 0; }
+  nav.toc li { display: flex; gap: 16px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  nav.toc .n {
+    font-family: var(--mono);
+    font-size: 12px;
+    width: 28px;
+    color: var(--faint);
+  }
+  nav.toc a { border: 0; color: var(--ink); }
+  nav.toc a:hover { color: var(--accent); }
+  nav.toc .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 8px; }
+
+  /* Chapters */
+  .chapter { margin: 96px 0; }
+  .chapter-head { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+  .chap-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .16em;
+    color: var(--faint);
+  }
+  .chap-dot { width: 10px; height: 10px; border-radius: 50%; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(32px, 5vw, 44px);
+    line-height: 1.15;
+    margin: 0 0 16px;
+    letter-spacing: -.015em;
+  }
+  .lede { font-size: 21px; color: var(--muted); margin: 0 0 28px; }
+  p { margin: 0 0 1.1em; }
+  .chapter[data-c="1"] h2 { color: var(--c-1); }
+  .chapter[data-c="2"] h2 { color: var(--c-2); }
+  .chapter[data-c="3"] h2 { color: var(--c-3); }
+  .chapter[data-c="4"] h2 { color: var(--c-4); }
+  .chapter[data-c="5"] h2 { color: var(--c-5); }
+  .chapter[data-c="6"] h2 { color: var(--c-6); }
+
+  .drop::first-letter {
+    font-family: var(--display);
+    font-size: 3.2em;
+    float: left;
+    line-height: .8;
+    padding: 10px 10px 0 0;
+    font-weight: 300;
+  }
+  .chapter[data-c="1"] .drop::first-letter { color: var(--c-1); }
+  .chapter[data-c="2"] .drop::first-letter { color: var(--c-2); }
+  .chapter[data-c="3"] .drop::first-letter { color: var(--c-3); }
+  .chapter[data-c="4"] .drop::first-letter { color: var(--c-4); }
+  .chapter[data-c="5"] .drop::first-letter { color: var(--c-5); }
+  .chapter[data-c="6"] .drop::first-letter { color: var(--c-6); }
+
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+
+  /* Diagrams */
+  .fig { margin: 36px 0 44px; }
+  .fig-cap {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin: 0 0 12px;
+  }
+  .diagram {
+    width: 100%;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    display: block;
+  }
+  .diagram text {
+    fill: var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .diagram .label-dim { fill: var(--muted); font-size: 11px; }
+  .diagram .label-italic { font-style: italic; fill: var(--muted); font-size: 11px; }
+  .diagram .title { font-size: 13px; }
+
+  /* Callouts / quotes / code */
+  .pull {
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 22px;
+    margin: 36px 0;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .callout {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 18px 22px;
+    margin: 28px 0;
+    font-size: 17px;
+  }
+  .callout .k {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+  }
+  code, .mono {
+    font-family: var(--mono);
+    font-size: .84em;
+    background: var(--elevated);
+    padding: .12em .38em;
+    border-radius: 3px;
+  }
+  pre {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin: 24px 0 32px;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.3em; }
+  li { margin: 0 0 .4em; }
+
+  /* Decision grid */
+  h3 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 28px;
+    margin: 56px 0 18px;
+  }
+  .grid-wrap { overflow-x: auto; margin: 24px 0 48px; }
+  table.grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    min-width: 640px;
+  }
+  table.grid th, table.grid td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.grid th {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    background: var(--surface);
+  }
+  table.grid td:first-child { color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+  /* Hands-on */
+  .project {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 8px 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .project .pn {
+    font-family: var(--display);
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--faint);
+    line-height: 1;
+  }
+  .project h4 { margin: 0; font-size: 20px; font-family: var(--display); font-weight: 500; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 8px; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .06em;
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    color: var(--muted);
+  }
+  .deliver {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    margin: 0;
+  }
+
+  /* Glossary */
+  .glossary {
+    background: #0a0b0c;
+    margin: 72px -28px 0;
+    padding: 56px 28px 80px;
+    border-top: 1px solid var(--line);
+  }
+  .glossary h2 { color: var(--ink); }
+  .glossary dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 40px;
+    margin: 28px 0 0;
+  }
+  .glossary dt {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    margin: 0 0 4px;
+  }
+  .glossary dd { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
+  @media (max-width: 700px) {
+    .glossary dl { grid-template-columns: 1fr; }
+    .project { grid-template-columns: 48px 1fr; }
+  }
+  footer {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--faint);
+    margin-top: 48px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============================================================ -->
+<!-- COVER — eyebrow + title with italic accent on one word + subtitle + meta -->
+<!-- ============================================================ -->
+<header class="cover">
+  <p class="eyebrow">Field guide 01 · topic-slug</p>
+  <h1>The <em>cache</em>, with the lids off</h1>
+  <p class="subtitle">A visual tour of a request cache for people who have heard “memoize” and still don’t have a picture of one.</p>
+  <p class="meta">example/cache · v0.0 · placeholder copy — replace everything in the body</p>
+</header>
+
+<!-- ============================================================ -->
+<!-- TL;DR — insight, not a summary. One idea the reader can keep. -->
+<!-- ============================================================ -->
+<div class="tldr">
+  <p class="label">If you remember nothing else</p>
+  <p>A cache is a lookup that runs <em>before</em> the expensive work. Hit: return the stored answer. Miss: do the work, store it, return it. The rest of caching is policy for “when is this answer still good?”</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- TOC — one row per chapter, color dot matches data-c -->
+<!-- ============================================================ -->
+<nav class="toc" aria-label="Chapters">
+  <ol>
+    <li><span class="n">01</span><span class="dot" style="background:var(--c-1)"></span><a href="#ch1">Lookup — hit or miss</a></li>
+    <li><span class="n">02</span><span class="dot" style="background:var(--c-2)"></span><a href="#ch2"><!-- chapter 2 title --></a></li>
+    <li><span class="n">03</span><span class="dot" style="background:var(--c-3)"></span><a href="#ch3"><!-- chapter 3 title --></a></li>
+    <li><span class="n">04</span><span class="dot" style="background:var(--c-4)"></span><a href="#ch4"><!-- chapter 4 title --></a></li>
+    <!-- Add 05 / 06 with --c-5 / --c-6 if the topic needs them. Max 6. -->
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<!-- OPTIONAL OVERVIEW DIAGRAM — one picture of the whole system. -->
+<!-- Caption format: FIG. 0X — DESCRIPTION -->
+<!-- ============================================================ -->
+<p class="fig-cap">FIG. 00 — The lookup sits in front of the work. Every box is a real file.</p>
+<svg class="diagram" viewBox="0 0 840 220" role="img" aria-label="Request hits the cache then the worker">
+  <defs>
+    <marker id="t0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9b968b"/></marker>
+  </defs>
+  <rect x="40" y="70" width="150" height="70" rx="8" fill="#16181b" stroke="var(--c-1)" stroke-width="1.6"/>
+  <text x="115" y="100" text-anchor="middle" class="title">Request</text>
+  <text x="115" y="120" text-anchor="middle" class="label-dim">key from URL</text>
+
+  <rect x="260" y="58" width="200" height="94" rx="8" fill="#1c1f23" stroke="var(--c-1)" stroke-width="1.8"/>
+  <text x="360" y="90" text-anchor="middle" class="title">CACHE</text>
+  <text x="360" y="110" text-anchor="middle" class="label-dim">hit → return</text>
+  <text x="360" y="130" text-anchor="middle" class="label-italic">miss → fill</text>
+
+  <rect x="530" y="70" width="150" height="70" rx="8" fill="#16181b" stroke="var(--c-2)" stroke-width="1.6"/>
+  <text x="605" y="100" text-anchor="middle" class="title">Worker</text>
+  <text x="605" y="120" text-anchor="middle" class="label-dim">the expensive bit</text>
+
+  <rect x="740" y="70" width="70" height="70" rx="8" fill="#16181b" stroke="var(--c-1)" stroke-width="1.6"/>
+  <text x="775" y="110" text-anchor="middle" class="title">Out</text>
+
+  <line x1="190" y1="105" x2="258" y2="105" stroke="#9b968b" stroke-width="1.4" marker-end="url(#t0)"/>
+  <line x1="460" y1="105" x2="528" y2="105" stroke="#9b968b" stroke-width="1.4" marker-end="url(#t0)"/>
+  <line x1="680" y1="105" x2="738" y2="105" stroke="#9b968b" stroke-width="1.4" marker-end="url(#t0)"/>
+</svg>
+
+<!-- ============================================================ -->
+<!-- CHAPTER — data-c="1".."6" sets heading / drop-cap / diagram color -->
+<!-- Pattern: lede (punchline) → one drop sentence → bullets → worked example → diagram → Check callout -->
+<!-- One primary diagram. Second diagram only if it adds a comparison. -->
+<!-- Repeat this <section> for chapters 2–6. Do not stack mixed-concept paragraphs. -->
+<!-- ============================================================ -->
+<section class="chapter" data-c="1" id="ch1">
+  <div class="chapter-head">
+    <span class="chap-num">CHAPTER 01</span>
+    <span class="chap-dot" style="background:var(--c-1)"></span>
+  </div>
+  <h2>Lookup</h2>
+  <p class="lede">Every request asks the cache first. A hit skips the worker. A miss pays once, then the next identical request is cheap.</p>
+
+  <p class="drop">Ignore “cache” as a product name for a second. It is a <strong>front door</strong> with two exits: return stored, or go do the work.</p>
+
+  <ul>
+    <li><strong>Hit</strong>: the key is present and still valid. Return the stored payload. The worker never runs.</li>
+    <li><strong>Miss</strong>: the key is absent or expired. Run the worker, store the result, return it.</li>
+    <li>The flag can only save work. A miss is the same path you had with the cache off.</li>
+  </ul>
+
+  <p class="fig-cap">FIG. 01 — Same two requests. Left = cache off. Right = cache on.</p>
+  <svg class="diagram" viewBox="0 0 840 320" role="img" aria-label="Cache off vs cache on for two requests">
+    <defs>
+      <marker id="t1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6eb5c8"/></marker>
+    </defs>
+    <text x="210" y="32" text-anchor="middle" class="title">CACHE OFF</text>
+    <text x="630" y="32" text-anchor="middle" class="title">CACHE ON</text>
+
+    <rect x="40" y="52" width="340" height="44" rx="8" fill="#16181b" stroke="var(--c-1)" stroke-width="1.4"/>
+    <text x="210" y="80" text-anchor="middle">GET /user/1  ·  GET /user/1 again</text>
+    <rect x="40" y="128" width="340" height="70" rx="8" fill="#1c1f23" stroke="var(--c-1)" stroke-width="1.6"/>
+    <text x="210" y="158" text-anchor="middle" class="title">worker</text>
+    <text x="210" y="178" text-anchor="middle" class="label-dim">both requests pay</text>
+    <rect x="40" y="230" width="340" height="50" rx="8" fill="#16181b" stroke="var(--c-1)" stroke-width="1.3"/>
+    <text x="210" y="260" text-anchor="middle">reply</text>
+    <line x1="210" y1="96" x2="210" y2="126" stroke="var(--c-1)" stroke-width="1.4" marker-end="url(#t1)"/>
+    <line x1="210" y1="198" x2="210" y2="228" stroke="var(--c-1)" stroke-width="1.4" marker-end="url(#t1)"/>
+    <text x="210" y="300" text-anchor="middle" class="label-italic">The second GET still pays for the worker.</text>
+
+    <rect x="460" y="52" width="340" height="44" rx="8" fill="#16181b" stroke="var(--c-1)" stroke-width="1.4"/>
+    <text x="630" y="80" text-anchor="middle">same two requests</text>
+    <rect x="460" y="120" width="155" height="70" rx="8" fill="#16181b" stroke="var(--c-1)" stroke-width="1.3"/>
+    <text x="537" y="148" text-anchor="middle">first GET</text>
+    <text x="537" y="168" text-anchor="middle" class="label-dim">miss → worker</text>
+    <rect x="645" y="120" width="155" height="70" rx="8" fill="#1c1f23" stroke="var(--c-1)" stroke-width="1.3"/>
+    <text x="722" y="148" text-anchor="middle">second GET</text>
+    <text x="722" y="168" text-anchor="middle" class="label-dim">hit → stored</text>
+    <rect x="460" y="220" width="155" height="50" rx="8" fill="#16181b" stroke="var(--c-1)" stroke-width="1.3"/>
+    <text x="537" y="250" text-anchor="middle">pay once</text>
+    <rect x="645" y="220" width="155" height="50" rx="8" fill="#1c1f23" stroke="var(--c-1)" stroke-width="1.3"/>
+    <text x="722" y="250" text-anchor="middle">cheap</text>
+    <line x1="537" y1="96" x2="537" y2="118" stroke="var(--c-1)" stroke-width="1.4" marker-end="url(#t1)"/>
+    <line x1="722" y1="96" x2="722" y2="118" stroke="var(--c-1)" stroke-width="1.4" marker-end="url(#t1)"/>
+    <line x1="537" y1="190" x2="537" y2="218" stroke="var(--c-1)" stroke-width="1.4" marker-end="url(#t1)"/>
+    <line x1="722" y1="190" x2="722" y2="218" stroke="var(--c-1)" stroke-width="1.4" marker-end="url(#t1)"/>
+    <text x="630" y="300" text-anchor="middle" class="label-italic">Only the first GET wakes the worker.</text>
+  </svg>
+
+  <p><strong>Walk the example.</strong> Two identical requests in a row: <code>GET /user/1</code>.</p>
+  <p><strong>Cache off</strong></p>
+  <ul>
+    <li>Both requests call the worker.</li>
+    <li>The second one pays the same tax for no new information.</li>
+  </ul>
+  <p><strong>Cache on</strong></p>
+  <ul>
+    <li>First request → miss → worker → store.</li>
+    <li>Second request → hit → stored payload. The worker stays dark.</li>
+  </ul>
+
+  <div class="callout">
+    <span class="k">Check</span>
+    What happens on the second <code>GET /user/1</code> when the cache is on?
+  </div>
+
+  <div class="callout">
+    <span class="k">Where to look</span>
+    Start in the lookup function. If a file is doing the expensive work <em>and</em> deciding whether to skip it, split those jobs.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PULL QUOTE — one per 2–3 chapters max. Lands a big idea. Not decoration. -->
+<!-- ============================================================ -->
+<blockquote class="pull">A cache is the difference between “we computed that already” and “we compute it every time and hope nobody notices.”</blockquote>
+
+<!-- ============================================================ -->
+<!-- DECISION GRID — when staring at a blank file, use this instead of vibes. -->
+<!-- ============================================================ -->
+<h3>Decision grid</h3>
+<p>When you are staring at a blank file, use this instead of vibes.</p>
+<div class="grid-wrap">
+<table class="grid">
+  <thead>
+    <tr>
+      <th>You want to…</th>
+      <th>Put it here</th>
+      <th>Do not</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Skip repeated work</td>
+      <td>The lookup in front of the worker.</td>
+      <td>Copy the worker and hope the two stay in sync.</td>
+    </tr>
+    <tr>
+      <td>Expire a stale answer</td>
+      <td>TTL or an explicit invalidate on write.</td>
+      <td>Leave hits forever “just in case.”</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<!-- HANDS-ON PATH — 4–6 projects, shortest to longest. -->
+<!-- Each: number, title, concept tag, time estimate, one paragraph, deliverable. -->
+<!-- ============================================================ -->
+<h3>Hands-on path</h3>
+<p>Shortest to longest. Each one produces a thing you can point at.</p>
+
+<div class="project">
+  <div class="pn">1</div>
+  <div>
+    <h4>Watch a hit and a miss</h4>
+    <div class="tags"><span class="tag">Lookup</span><span class="tag">~20 min</span></div>
+    <p>Send the same request twice. Log whether the worker ran. Confirm the second call did not.</p>
+    <p class="deliver">Deliverable: a log line showing one miss and one hit.</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- GLOSSARY — 8–12 terms already used in the guide. No new concepts. -->
+<!-- ============================================================ -->
+<div class="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <dt>Hit</dt>
+    <dd>The key is present and still valid. Return the stored answer.</dd>
+    <dt>Miss</dt>
+    <dd>The key is absent or expired. Do the work, then store it.</dd>
+    <dt>TTL</dt>
+    <dd>How long a stored answer is allowed to live before the next request is a miss.</dd>
+    <dt>Key</dt>
+    <dd>The lookup string. Same key, same stored answer.</dd>
+  </dl>
+  <footer>ADHD Explainer · field guide template · do not modify the CSS</footer>
+</div>
+
+</div>
+</body>
+</html>

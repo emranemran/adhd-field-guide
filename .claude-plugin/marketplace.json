@@ -1,0 +1,16 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "adhd-field-guide",
+  "description": "Generate an ADHD-friendly HTML field guide for a repo, library, or system.",
+  "owner": {
+    "name": "emranemran"
+  },
+  "plugins": [
+    {
+      "name": "adhd-field-guide",
+      "description": "ADHD-friendly HTML field guides: bullet prose, one worked example, color-coded chapters.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

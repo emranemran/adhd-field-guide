@@ -1,0 +1,9 @@
+{
+  "name": "adhd-field-guide",
+  "version": "1.0.0",
+  "description": "Generate an ADHD-friendly HTML field guide: color-coded chapters, inline diagrams, a TL;DR insight, a decision grid, and a glossary.",
+  "author": {
+    "name": "emranemran",
+    "url": "https://github.com/emranemran"
+  }
+}

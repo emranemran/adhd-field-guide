@@ -1,0 +1,21 @@
+{
+  "name": "adhd-field-guide",
+  "interface": {
+    "displayName": "ADHD Field Guide"
+  },
+  "plugins": [
+    {
+      "name": "adhd-field-guide",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/emranemran/adhd-field-guide.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

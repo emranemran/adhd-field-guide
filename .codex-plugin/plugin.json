@@ -1,0 +1,36 @@
+{
+  "name": "adhd-field-guide",
+  "version": "1.0.0",
+  "description": "Generate an ADHD-friendly HTML field guide: color-coded chapters, inline diagrams, a TL;DR insight, a decision grid, and a glossary.",
+  "author": {
+    "name": "emranemran",
+    "url": "https://github.com/emranemran"
+  },
+  "homepage": "https://github.com/emranemran/adhd-field-guide",
+  "repository": "https://github.com/emranemran/adhd-field-guide",
+  "license": "MIT",
+  "keywords": [
+    "adhd",
+    "field-guide",
+    "skills",
+    "explainer",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ADHD Field Guide",
+    "shortDescription": "HTML field guides for ADHD readers",
+    "longDescription": "Generate a self-contained HTML field guide that explains a repo, library, or system with bullet prose, one worked example per chapter, color-coded concepts, and inline SVG.",
+    "developerName": "emranemran",
+    "category": "Productivity",
+    "capabilities": [
+      "Instructions"
+    ],
+    "websiteURL": "https://github.com/emranemran/adhd-field-guide",
+    "defaultPrompt": [
+      "Use adhd-field-guide for this task.",
+      "Write a field guide for this repo.",
+      "Explain this so I can retain it."
+    ]
+  }
+}
