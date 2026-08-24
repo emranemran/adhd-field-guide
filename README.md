@@ -34,7 +34,7 @@ codex plugin add adhd-field-guide@adhd-field-guide
 npx skills add emranemran/adhd-field-guide -g
 ```
 
-Then ask to “explain this,” “walk me through,” “onboard me,” or “write a field guide.”
+Then ask to “write a field guide,” “onboard me with a reusable guide,” or “explain this as a visual reference I can re-read.” Basic one-off questions stay in chat, and side conversations produce HTML only when explicitly asked for a field guide or artifact after the side-conversation boundary.
 
 ## What it does
 

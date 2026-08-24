@@ -1,6 +1,6 @@
 ---
 name: adhd-field-guide
-description: Generates a beautifully-typeset, ADHD-friendly HTML field guide for explaining a code repository, library, system architecture, framework, or any complex technical topic. Use this skill whenever the user asks to "explain", "walk me through", "help me understand", "give me a tour of", or "onboard me to" any codebase, repo, library, framework, or system — and especially when they say things like "I have ADHD", "I learn visually", "I need to retain this", "make it scannable", "diagrams help", "I want to re-read this later", or any signal they want reference material rather than a chat answer. Also trigger when the user wants a visual/structured explainer instead of a wall of markdown text. Output is always a single self-contained HTML file with editorial typography, color-coded concepts, inline SVG diagrams, a TL;DR callout, a decision grid, hands-on next steps, and a glossary.
+description: Generates a beautifully-typeset, ADHD-friendly HTML field guide for substantial explanations of a code repository, library, system architecture, framework, or complex technical topic. Use when the user explicitly wants a reusable field guide, visual or structured explainer, onboarding artifact, or reference material to re-read, especially with ADHD, visual-learning, retention, or diagram signals. Do not trigger for quick one-off explanations, basic follow-up questions, or requests for a chat answer; answer those directly in chat. In a side conversation, create HTML only when the user explicitly requests a field guide, file, or artifact after the side-conversation boundary. Output is a single self-contained HTML file with editorial typography, color-coded concepts, inline SVG diagrams, a TL;DR callout, a decision grid, hands-on next steps, and a glossary.
 ---
 
 # ADHD Field Guide
@@ -12,20 +12,25 @@ This skill is for *explaining* and *teaching*, not for documentation that needs 
 ## When to use this skill
 
 **Trigger on:**
-- "explain this repo / codebase / library / framework / system"
-- "walk me through how X works"
-- "help me understand X"
-- "onboard me to X"
-- "give me a tour of X"
+- "write a field guide for this repo / codebase / library / framework / system"
+- A substantial "walk me through," "onboard me," or "give me a tour" request that calls for reusable reference material
 - Any explicit ADHD / visual learner / retention signals
 - User asks for a "report", "guide", "explainer", "primer" on a technical topic
 - User wants reference material to re-read later
 
 **Don't use for:**
-- Quick one-off questions ("what does this function do?")
+- Quick one-off or basic questions ("what does this function do?", "why use a queue?"); answer directly in chat
+- A follow-up question within an active discussion unless the user explicitly asks to turn it into a guide
+- A side conversation unless the user explicitly requests a field guide, file, or artifact after the side-conversation boundary
 - Pure reference docs where every detail matters
 - Linear tutorials where steps need to be followed in order (a regular markdown checklist is better)
 - When the user explicitly wants a markdown file or chat answer
+
+## Artifact boundary
+
+- Treat artifact intent as part of the trigger. A broad word such as "explain" does not by itself require HTML.
+- In a side conversation, do not inherit permission or intent to create an artifact from the parent conversation. Require an explicit request made after the boundary.
+- When the scope is ambiguous, answer in chat first and offer a field guide instead of generating one automatically.
 
 ## The format, in one sentence
 
